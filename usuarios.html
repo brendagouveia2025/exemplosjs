@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuários de Teste</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+</head>
+
+<body class="container bg-warning">
+
+    <h1 class="my-4">Usuários de Teste via REST</h1>
+    <p>Dados fornecidos por <a href="https://reqres.in" target="_blank">reqres.in</a></p>
+
+    <div id="usuarios" class="container-fluid">
+        <div class="row justify-content-center">
+
+            <div class="card col-md-3 p-2 m-3" v-for="(user, index) in users" :key="index">
+                <img :src="user.avatar" class="card-img-top" alt="Avatar">
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{user.first_name}} {{user.last_name}}</h5>
+                    <p class="card-text">{{user.email}}</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        var app = new Vue({
+            el: '#usuarios',
+            data: function () {
+                return {
+                    // Estava com bloqueio do navegador com servidores externos 
+                    users: [
+                        { id: 1, first_name: "George", last_name: "Bluth", email: "george.bluth@reqres.in", avatar: "https://reqres.in/img/faces/1-image.jpg" },
+                        { id: 2, first_name: "Janet", last_name: "Weaver", email: "janet.weaver@reqres.in", avatar: "https://reqres.in/img/faces/2-image.jpg" },
+                        { id: 3, first_name: "Emma", last_name: "Wong", email: "emma.wong@reqres.in", avatar: "https://reqres.in/img/faces/3-image.jpg" },
+                        { id: 4, first_name: "Eve", last_name: "Holt", email: "eve.holt@reqres.in", avatar: "https://reqres.in/img/faces/4-image.jpg" },
+                        { id: 5, first_name: "Charles", last_name: "Morris", email: "charles.morris@reqres.in", avatar: "https://reqres.in/img/faces/5-image.jpg" },
+                        { id: 6, first_name: "Tracey", last_name: "Ramos", email: "tracey.ramos@reqres.in", avatar: "https://reqres.in/img/faces/6-image.jpg" },
+                        { id: 7, first_name: "Tracey", last_name: "Ramos", email: "tracey.ramos@reqres.in", avatar: "https://reqres.in/img/faces/7-image.jpg" },
+                        { id: 8, first_name: "Tracey", last_name: "Ramos", email: "tracey.ramos@reqres.in", avatar: "https://reqres.in/img/faces/8-image.jpg" },
+                        { id: 9, first_name: "Tracey", last_name: "Ramos", email: "tracey.ramos@reqres.in", avatar: "https://reqres.in/img/faces/9-image.jpg" }
+                    ]
+                }
+            },
+            mounted: function () {
+                this.loadUsers();
+            },
+            methods: {
+                loadUsers: function () {
+                    console.log("Os dados já foram carregados localmente.");
+                    fetch("https://reqres.in/api/users?per_page=10")
+                        .then(response => response.json())
+                        .then(json => {
+                            this.users = json.data;
+                        })
+                        .catch(err => console.log("Usando dados locais pois a API externa está bloqueada."));
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

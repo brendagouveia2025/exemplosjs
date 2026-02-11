@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXEMPLOS ORDENAR E MISTURAR</title>
+</head>
+<body>
+    
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <script src="ordenando.js"></script>
+</head>
+<body>
+   <h1 class="my-4">Ordenando Valores</h1>
+   <label> Valor </label>
+<br>
+    <input type="number" id="valor">
+    <br>
+    <button onclick="add()">Adicionar</button>
+    <hr>
+    <select id="algoritmo">
+        <option value="bubble" selected>Bubble Sort</option>
+        <option value="selection">Selection Sort</option>
+        <option value="quick">Quick Sort</option>
+    </select>
+    <br>
+    <button onclick="ordenar()">Ordenar</button>
+    <button onclick="misturar()">Misturar</button>
+    <ul id="valores"></ul>
+
+    <script>
+        function add() {
+            const campo = document.getElementById('valor');
+            const lista = document.getElementById('valores');
+            const node = document.createElement('li');
+            const texto = document.createTextNode(campo.value);
+            node.appendChild(texto);
+            lista.appendChild(node);
+            campo.value = "";
+        }
+
+        function ordenar() {
+            const lista = document.getElementById('valores');
+            const sel = document.getElementById('algoritmo');
+            let vetor = Array.from(lista.children).map(item => eval(item.innerHTML));
+            
+            if (sel.selectedIndex === 0) bubble_sort(vetor);
+            else if (sel.selectedIndex === 1) selection_sort(vetor);
+            else quick_sort(vetor, 0, vetor.length - 1);
+
+            lista.innerHTML = vetor.map(v => `<li>${v}</li>`).reduce((total, item) => total + item, "");
+        }
+
+        function misturar() {
+            const lista = document.getElementById('valores');
+            let vetor = Array.from(lista.children).map(item => eval(item.innerHTML));
+            shuffle(vetor, vetor.length);
+            lista.innerHTML = vetor.map(v => `<li>${v}</li>`).reduce((total, item) => total + item, "");
+        }
+    </script>
+</body>
+</html>
